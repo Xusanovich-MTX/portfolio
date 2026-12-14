@@ -2521,12 +2521,30 @@ print(dev.get_vision())
           submitText.textContent = 'ENCRYPTING & TRANSMITTING...';
 
           try {
+            // Web3Forms -> mamurovtohir571@gmail.com (access key is public-safe by design)
+            const WEB3FORMS_KEY = 'e1f3fe74-619f-46ea-8ce6-1404962dc2c7';
+            const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            const payload = {
+              access_key: WEB3FORMS_KEY,
+              subject: `TOHIR.DEV Portfolio: yangi xabar — ${name}`,
+              from_name: 'TOHIR.DEV Portfolio',
+              name,
+              contact: email,
+              scope: activeScope,
+              message,
+              botcheck: ''
+            };
+            if (isEmail) {
+              payload.email = email;
+              payload.replyto = email;
+            }
+
             const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 45000);
-            const response = await fetch('https://codestep-9no3.onrender.com/api/portfolio-contact.php', {
+            const timer = setTimeout(() => controller.abort(), 20000);
+            const response = await fetch('https://api.web3forms.com/submit', {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ name, email, scope: activeScope, message }),
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify(payload),
               signal: controller.signal
             });
             clearTimeout(timer);
@@ -2535,7 +2553,7 @@ print(dev.get_vision())
             if (response.status === 429) {
               throw new Error('rate');
             }
-            if (!response.ok || !result.ok) {
+            if (!response.ok || !result.success) {
               throw new Error('Request failed');
             }
 
@@ -2553,8 +2571,8 @@ print(dev.get_vision())
                 : 'Please wait a minute before sending again.';
             } else {
               formStatus.textContent = document.documentElement.lang === 'uz'
-                ? 'Yuborilmadi. Iltimos, Telegram orqali yozing: @MTX_2477'
-                : 'Could not send. Please message me on Telegram: @MTX_2477';
+                ? 'Yuborilmadi. Iltimos, to\'g\'ridan-to\'g\'ri yozing: mamurovtohir571@gmail.com'
+                : 'Could not send. Please email me directly: mamurovtohir571@gmail.com';
             }
             showToast(document.documentElement.lang === 'uz' ? 'Xatolik yuz berdi' : 'Something went wrong');
           } finally {
